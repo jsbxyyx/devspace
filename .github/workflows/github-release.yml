@@ -1,0 +1,62 @@
+name: GitHub Release Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Build GitHub install package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Verify tag matches package version
+        shell: bash
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version v$version." >&2
+            exit 1
+          fi
+
+      - name: Setup pnpm and Node
+        uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2
+        with:
+          runtime: node@22
+          cache: false
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build CLI and web assets
+        run: pnpm run build
+
+      - name: Pack production package
+        run: |
+          mkdir -p .release
+          filename="$(npm pack --silent --ignore-scripts --pack-destination .release | tail -n 1)"
+          test -n "$filename"
+          package_file=".release/$filename"
+          test -f "$package_file"
+          cp "$package_file" .release/devspace.tgz
+
+      - name: Publish GitHub Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" .release/devspace.tgz \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --latest

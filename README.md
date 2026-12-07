@@ -85,7 +85,18 @@ powershell -c "irm https://devspace.run/install.ps1 | iex"
 The installer uses a compatible Node (`>=22.19 <27`) on your `PATH` or
 downloads Node 24 LTS for DevSpace alone, installs without `sudo`, and starts
 `devspace init`. Rerun it to update. To install this fork with your own Node,
-run `npm install -g github:jsbxyyx/devspace` followed by `devspace init`.
+run:
+
+```bash
+npm install -g https://github.com/jsbxyyx/devspace/releases/latest/download/devspace.tgz
+devspace init
+```
+
+Install from the GitHub Release tarball rather than the Git repository URL.
+Git-based npm installs run a source-build lifecycle and install the repository's
+development dependency tree; the release tarball already contains the built
+CLI and installs only production dependencies. To publish a new installable
+tarball, push a version tag matching `package.json` (for example, `v1.1.1`).
 
 `devspace init` asks where you will use DevSpace and which agents it may run as
 subagents. Each question can also be answered with a flag, so scripts and
