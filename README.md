@@ -70,33 +70,21 @@ credentials.
 
 ## Installation
 
-macOS, Linux, and WSL:
-
-```bash
-curl -fsSL https://devspace.run/install | sh
-```
-
-Windows (DevSpace also needs Git Bash):
-
-```powershell
-powershell -c "irm https://devspace.run/install.ps1 | iex"
-```
-
-The installer uses a compatible Node (`>=22.19 <27`) on your `PATH` or
-downloads Node 24 LTS for DevSpace alone, installs without `sudo`, and starts
-`devspace init`. Rerun it to update. To install this fork with your own Node,
-run:
+Install the latest prebuilt release with npm (Node.js `>=22.19 <27` required):
 
 ```bash
 npm install -g https://github.com/jsbxyyx/devspace/releases/latest/download/devspace.tgz
 devspace init
 ```
 
-Install from the GitHub Release tarball rather than the Git repository URL.
-Git-based npm installs run a source-build lifecycle and install the repository's
-development dependency tree; the release tarball already contains the built
-CLI and installs only production dependencies. To publish a new installable
-tarball, push a version tag matching `package.json` (for example, `v1.1.2`).
+The download URL is permanent and always points to the latest release. You do
+not need to choose a version or download the source code. Use the same command
+on Windows, macOS, and Linux. On Windows, DevSpace also requires Git Bash, WSL,
+MSYS2, or Cygwin Bash.
+
+To update, run the `npm install -g` command again. Do not install from the Git
+repository URL: that makes npm build from source instead of installing the
+prebuilt release. Each release publishes the same asset name, `devspace.tgz`.
 
 `devspace init` asks where you will use DevSpace and which agents it may run as
 subagents. Each question can also be answered with a flag, so scripts and
