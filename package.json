@@ -4,7 +4,7 @@
   "description": "Expose a secure local coding workspace through an MCP server.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Waishnav/devspace.git"
+    "url": "git+https://github.com/jsbxyyx/devspace.git"
   },
   "type": "module",
   "main": "dist/server.js",
@@ -30,13 +30,14 @@
   },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-    "build": "pnpm clean && pnpm build:app && pnpm build:web && tsc -p tsconfig.build.json",
+    "build": "npm run clean && npm run build:app && npm run build:web && tsc -p tsconfig.build.json",
     "build:app": "vite build",
     "build:web": "vite build -c vite.web.config.ts",
     "dev": "tsx scripts/dev.ts",
     "dev:seed": "tsx scripts/dev-state.ts seed",
     "dev:reset": "tsx scripts/dev-state.ts reset",
-    "prepack": "pnpm build",
+    "prepack": "npm run build",
+    "prepare": "npm run build",
     "schema:config": "tsx scripts/generate-config-schema.ts",
     "start": "node --import ./bin/silence-sqlite-warning.js dist/cli.js serve",
     "test": "tsx --import ./bin/silence-sqlite-warning.js --test --test-concurrency=1 \"src/**/*.test.ts\"",
