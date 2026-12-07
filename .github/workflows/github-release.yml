@@ -30,12 +30,16 @@ jobs:
             exit 1
           fi
 
-      - name: Setup pnpm and Node
-        uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2
+      - name: Setup Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          runtime: node@22
-          cache: false
-          install: false
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 8.15.9
+          run_install: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

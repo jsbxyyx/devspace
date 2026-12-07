@@ -96,7 +96,7 @@ Install from the GitHub Release tarball rather than the Git repository URL.
 Git-based npm installs run a source-build lifecycle and install the repository's
 development dependency tree; the release tarball already contains the built
 CLI and installs only production dependencies. To publish a new installable
-tarball, push a version tag matching `package.json` (for example, `v1.1.1`).
+tarball, push a version tag matching `package.json` (for example, `v1.1.2`).
 
 `devspace init` asks where you will use DevSpace and which agents it may run as
 subagents. Each question can also be answered with a flag, so scripts and
