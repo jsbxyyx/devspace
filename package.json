@@ -11,7 +11,7 @@
   "engines": {
     "node": ">=22.19 <27"
   },
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@8.15.9",
   "bin": {
     "devspace": "bin/devspace.js",
     "devspace-agentd": "bin/devspace-agentd.js"
@@ -36,8 +36,7 @@
     "dev": "tsx scripts/dev.ts",
     "dev:seed": "tsx scripts/dev-state.ts seed",
     "dev:reset": "tsx scripts/dev-state.ts reset",
-    "prepack": "npm run build",
-    "prepare": "npm run build",
+    "prepack": "node scripts/prepare-git-install.js",
     "schema:config": "tsx scripts/generate-config-schema.ts",
     "start": "node --import ./bin/silence-sqlite-warning.js dist/cli.js serve",
     "test": "tsx --import ./bin/silence-sqlite-warning.js --test --test-concurrency=1 \"src/**/*.test.ts\"",

@@ -84,8 +84,8 @@ powershell -c "irm https://devspace.run/install.ps1 | iex"
 
 The installer uses a compatible Node (`>=22.19 <27`) on your `PATH` or
 downloads Node 24 LTS for DevSpace alone, installs without `sudo`, and starts
-`devspace init`. Rerun it to update. If you manage Node yourself,
-`npm install -g @waishnav/devspace` followed by `devspace init` also works.
+`devspace init`. Rerun it to update. To install this fork with your own Node,
+run `npm install -g github:jsbxyyx/devspace` followed by `devspace init`.
 
 `devspace init` asks where you will use DevSpace and which agents it may run as
 subagents. Each question can also be answered with a flag, so scripts and
@@ -336,8 +336,8 @@ This year, I began my journey to build a one-person, multi-agent company capable
 
 For working on DevSpace itself:
 
-Install pnpm 11.25.0, the version pinned in `package.json`, with
-`npm install --global pnpm@11.25.0`, then:
+Install pnpm 8.15.9, the version pinned in `package.json`, with
+`npm install --global pnpm@8.15.9`, then:
 
 ```bash
 pnpm install --frozen-lockfile
